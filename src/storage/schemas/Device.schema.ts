@@ -11,7 +11,7 @@ export class Device {
   @Prop({ maxLength: 32, required: false })
   name: string;
 
-  @Prop({ required: true, unique: true, maxLength: 32 })
+  @Prop({ required: true, maxLength: 32 })
   deviceId: string;
 
   @Prop({ required: false, maxlength: 128 })

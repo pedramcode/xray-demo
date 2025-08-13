@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { RabbitModule } from './rabbit/rabbit.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { StorageModule } from './storage/storage.module';
+import { SignalModule } from './signal/signal.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { StorageModule } from './storage/storage.module';
       inject: [ConfigService],
     }),
     StorageModule,
+    SignalModule,
   ],
   controllers: [AppController],
   providers: [AppService],
