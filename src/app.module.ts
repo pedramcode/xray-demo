@@ -1,16 +1,23 @@
-import { Module, OnModuleInit } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { RabbitModule } from './rabbit/rabbit.module';
-import { RabbitService } from './rabbit/rabbit.service';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), RabbitModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    RabbitModule,
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.get('MONGODB_URL') || '',
+      }),
+      inject: [ConfigService],
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule implements OnModuleInit {
-  constructor(private readonly rabbitmq: RabbitService) {}
-  async onModuleInit() {}
-}
+export class AppModule {}

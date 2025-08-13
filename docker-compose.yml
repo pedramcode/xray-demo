@@ -5,7 +5,34 @@ services:
     ports:
       - 5672:5672
       - 15672:15672
-    restart: on-failure
+    restart: unless-stopped
+    networks:
+      - xray-demo-net
+
+  mongodb:
+    image: mongo:latest
+    container_name: xray-demo-mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+      - MONGO_INITDB_DATABASE=xray
+    ports:
+      - 27017:27017
+    restart: unless-stopped
+    networks:
+      - xray-demo-net
+  
+  mongo-express:
+    container_name: user-service-mongo-express
+    image: mongo-express
+    restart: unless-stopped
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=root
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=root
+      - ME_CONFIG_MONGODB_URL=mongodb://admin:admin@mongodb:27017/
+      - ME_CONFIG_BASICAUTH=false
+    ports:
+      - 8081:8081
     networks:
       - xray-demo-net
 

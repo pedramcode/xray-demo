@@ -1,6 +1,7 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as amq from 'amqplib';
+import { exit } from 'process';
 
 @Injectable()
 export class RabbitService implements OnModuleInit, OnModuleDestroy {
@@ -11,11 +12,16 @@ export class RabbitService implements OnModuleInit, OnModuleDestroy {
   constructor(private readonly config: ConfigService) {}
 
   async onModuleInit() {
-    this.connection = await amq.connect(
-      this.config.get<string>('RABBITMQ_URL') || '',
-    );
-    this.channel = await this.connection.createChannel();
-    await this.channel.assertQueue(this.QUEUE_NAME, { durable: true });
+    try {
+      this.connection = await amq.connect(
+        this.config.get<string>('RABBITMQ_URL') || '',
+      );
+      this.channel = await this.connection.createChannel();
+      await this.channel.assertQueue(this.QUEUE_NAME, { durable: true });
+    } catch (err) {
+      throw new Error(`Cannot establish RabbitMQ connection: ${err}`);
+      exit(1);
+    }
   }
 
   async onModuleDestroy() {
