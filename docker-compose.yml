@@ -1,4 +1,16 @@
 services:
+  xray:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    networks:
+      - xray-demo-net
+
   rabbitmq:
     image: rabbitmq:3-management
     container_name: xray-demo-rabbitmq
@@ -23,7 +35,7 @@ services:
       - xray-demo-net
   
   mongo-express:
-    container_name: user-service-mongo-express
+    container_name: xray-demo-mongodb-express
     image: mongo-express
     restart: unless-stopped
     environment:
