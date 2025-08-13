@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, ValidationPipe } from '@nestjs/common';
 import SignalCreateDTO from './dto/signalCreate.dto';
 import { SignalService } from './signal.service';
 
@@ -7,7 +7,7 @@ export class SignalController {
   constructor(private readonly signalService: SignalService) {}
 
   @Post()
-  async create(@Body() data: SignalCreateDTO) {
+  async create(@Body(new ValidationPipe()) data: SignalCreateDTO) {
     const result = await this.signalService.create(data);
     return result;
   }
