@@ -38,7 +38,9 @@ export class RabbitService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  async consume(onMessage: (msg: amq.ConsumeMessage) => void): Promise<void> {
+  async consume(
+    onMessage: (msg: amq.ConsumeMessage) => void | Promise<void>,
+  ): Promise<void> {
     if (!this.channel) {
       throw new Error('Rabbitmq channel is not initialized');
     }
